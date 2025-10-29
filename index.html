@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>维特根斯坦生平足迹 — 交互式地图</title>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-sA+e2Xk5tQmT2TQGQk8c2dKqv4b7gZ9f2v+6X0x0bIM=" crossorigin=""/>
+
+  <!-- Optional icon fonts -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/ionicons/5.5.2/collection/components/icon/icon.min.css" rel="stylesheet"/>
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>路德维希・维特根斯坦（Ludwig Wittgenstein）一生足迹</h1>
+    <p>交互式地图：时间轴、地点详情、历史图层与旅行轨迹（数据来源：提供的详尽地点与注释）</p>
+  </header>
+
+  <main>
+    <section id="map-container">
+      <div id="map"></div>
+
+      <aside id="controls">
+        <div class="control-group">
+          <label for="yearRange">时间筛选： <span id="yearLabel"></span></label>
+          <input type="range" id="yearRange" min="1889" max="1951" value="1913" step="1" />
+        </div>
+
+        <div class="control-group">
+          <button id="playBtn">播放时间轴</button>
+          <button id="resetBtn">重置视图</button>
+        </div>
+
+        <div class="control-group">
+          <label>图层：</label>
+          <div id="layerLegend"></div>
+        </div>
+
+        <div class="control-group" id="featureDetails" hidden>
+          <h3 id="featureTitle"></h3>
+          <div id="featureBody"></div>
+          <div class="nav-buttons">
+            <button id="prevFeature">上一事件</button>
+            <button id="nextFeature">下一事件</button>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="about">
+      <h2>可视化说明与扩展建议</h2>
+      <ul>
+        <li>时间轴以年份为单位过滤地点；播放模式会按时间顺序依次焦点每个地点并打开弹窗。</li>
+        <li>重要地点标注为“关键节点”（出生地、Skjolden 木屋、三一学院、逝世地等）并可配合图片/媒体呈现。</li>
+        <li>建议后续加入：历史战事瓦片（叠加一战时期地图层）、地点照片与音频讲解、基于 D3 的路径动画、移动端样式优化。</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <small>地图数据由用户提供。原型由 GitHub Copilot (as @copilot) 生成。</small>
+  </footer>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-QV6f0q6q4g2x5y8b1q3g6q7zftKzG6kM1h5i2xQx3Hk=" crossorigin=""></script>
+
+  <!-- Optional: leaflet.markercluster for clustering (CDN) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+
+  <script src="data/locations.geojson" type="application/json" id="locations-data"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
